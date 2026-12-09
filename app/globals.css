@@ -128,3 +128,49 @@
     @apply font-sans;
   }
 }
+/* Reader typography for extracted markdown (prototype `.md`). */
+@layer components {
+  .markdown-view {
+    @apply py-2 pb-8 text-base leading-[1.7] [overflow-wrap:anywhere] sm:text-[17px];
+    color: color-mix(in oklch, var(--foreground) 88%, transparent);
+  }
+  .markdown-view :where(h1, h2, h3, h4, h5, h6) {
+    @apply mt-9 mb-2 font-bold tracking-tight text-foreground;
+  }
+  .markdown-view :where(h1, h2) { @apply text-[22px]; }
+  .markdown-view :where(h3) { @apply text-lg; }
+  .markdown-view :where(h4, h5, h6) { @apply text-base; }
+  .markdown-view :where(p) { @apply my-4; }
+  .markdown-view :where(strong) { @apply text-foreground; }
+  .markdown-view :where(a) {
+    @apply underline decoration-border underline-offset-4;
+  }
+  .markdown-view :where(blockquote) {
+    @apply my-6 border-l-[3px] border-foreground py-0.5 pl-5 text-[19px] leading-[1.55] font-medium text-foreground;
+  }
+  .markdown-view :where(code) {
+    @apply rounded-md bg-muted px-1.5 py-0.5 font-mono text-sm;
+  }
+  .markdown-view :where(pre) {
+    @apply overflow-x-auto rounded-2xl bg-muted px-5 py-4.5 leading-relaxed;
+  }
+  .markdown-view :where(pre code) { @apply bg-transparent p-0; }
+  .markdown-view :where(ul) { @apply list-disc pl-[22px]; }
+  .markdown-view :where(ol) { @apply list-decimal pl-[22px]; }
+  .markdown-view :where(li) { @apply my-1.5; }
+  .markdown-view :where(img) { @apply my-7 h-auto max-w-full rounded-2xl; }
+  .markdown-view :where(hr) { @apply my-8; }
+  .markdown-view :where(table) { @apply my-6 block overflow-x-auto text-sm; }
+  .markdown-view :where(th, td) { @apply border px-3 py-1.5 text-left; }
+}
+
+/* AC 32: no entrance or transition motion when the OS asks for less. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
