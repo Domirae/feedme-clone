@@ -9,6 +9,7 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import type { ConvertResult, ExtractedPage } from "@/features/extraction";
+import { SaveButton } from "@/features/saved-articles";
 import { cn } from "@/lib/utils";
 
 import { ResultView } from "./result-view";
@@ -208,7 +209,7 @@ export function Converter() {
         </Empty>
       )}
 
-      {phase.kind === "result" && <ResultView key={phase.id} page={phase.page} />}
+      {phase.kind === "result" && <ResultView key={phase.id} page={phase.page} action={<SaveButton page={phase.page} />} />}
     </div>
   );
 }

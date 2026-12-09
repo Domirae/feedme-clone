@@ -4,6 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
 import { ThemeToggle } from "@/features/theme";
 
+// The save button reads the session; the converter tests run signed out.
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
+vi.mock("@/lib/supabase/client", () => ({
+  createClient: () => ({ auth: { getClaims: async () => ({ data: null }) } }),
+}));
+
 const PAGE = {
   url: "https://stephango.com/saw",
   title: "Use the saw, fear the saw",
@@ -242,7 +248,7 @@ describe("복사·다운로드", () => {
     expect(screen.getByRole("button", { name: "복사" })).toBeInTheDocument();
   });
 
-  it(".md 다운로드는 같은 내용을 제목 이름의 파일로 저장하고 약 2초 동안 저장됨을 보인다 (AC 16, 17)", async () => {
+  it(".md 다운로드는 같은 내용을 제목 이름의 파일로 내려받고 약 2초 동안 다운로드됨을 보인다 (AC 16, 17)", async () => {
     render(<Home />);
     await convertTo({ status: "ok", page: { ...PAGE, title: "Saw: a/b?" } });
     let blob: Blob | undefined;
@@ -256,7 +262,7 @@ describe("복사·다운로드", () => {
     fireEvent.click(screen.getByRole("button", { name: ".md 다운로드" }));
     expect(downloaded).toBe("Saw ab.md");
     expect(await blob!.text()).toBe(DOCUMENT.replace("# Use the saw, fear the saw", "# Saw: a/b?"));
-    expect(screen.getByRole("button", { name: "저장됨" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "다운로드됨" })).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(2000));
     expect(screen.getByRole("button", { name: ".md 다운로드" })).toBeInTheDocument();
     click.mockRestore();
