@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { themeInitScript } from "@/features/theme";
 import { cn } from "@/lib/utils";
 
+import { SiteHeader } from "./site-header";
+
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
@@ -33,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <SiteHeader />
         {children}
         <Toaster position="top-center" />
       </body>
