@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckIcon, CopyIcon, DownloadIcon } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { ExtractedPage } from "@/features/extraction";
@@ -26,10 +26,10 @@ function SiteIcon({ page }: { page: ExtractedPage }) {
   );
 }
 
-export function ResultView({ page }: { page: ExtractedPage }) {
+export function ResultView({ page, action }: { page: ExtractedPage; action?: ReactNode }) {
   const document = buildMarkdownDocument(page);
   const [copied, flashCopied] = useFlash();
-  const [saved, flashSaved] = useFlash();
+  const [downloaded, flashDownloaded] = useFlash();
 
   async function copy() {
     await navigator.clipboard.writeText(document);
@@ -43,7 +43,7 @@ export function ResultView({ page }: { page: ExtractedPage }) {
     a.download = markdownFileName(page.title);
     a.click();
     setTimeout(() => URL.revokeObjectURL(href), 1000);
-    flashSaved();
+    flashDownloaded();
   }
 
   return (
@@ -78,9 +78,10 @@ export function ResultView({ page }: { page: ExtractedPage }) {
           {copied ? "복사됨" : "복사"}
         </Button>
         <Button variant="secondary" size="sm" className="rounded-full px-3.5" onClick={download}>
-          {saved ? <CheckIcon data-icon="inline-start" /> : <DownloadIcon data-icon="inline-start" />}
-          {saved ? "저장됨" : ".md 다운로드"}
+          {downloaded ? <CheckIcon data-icon="inline-start" /> : <DownloadIcon data-icon="inline-start" />}
+          {downloaded ? "다운로드됨" : ".md 다운로드"}
         </Button>
+        {action}
       </div>
 
       <MarkdownView markdown={page.markdown} />

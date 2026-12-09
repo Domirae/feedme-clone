@@ -20,6 +20,9 @@ export async function AuthStatus() {
 
   return (
     <div className="flex items-center gap-1">
+      <Button variant="ghost" size="sm" render={<Link href="/saved" />} nativeButton={false}>
+        저장한 글
+      </Button>
       <Button variant="ghost" size="sm" render={<Link href="/settings" />} nativeButton={false}>
         설정
       </Button>
