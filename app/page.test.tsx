@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Home from "@/app/page";
+import { ThemeToggle } from "@/features/theme";
 
 const PAGE = {
   url: "https://stephango.com/saw",
@@ -354,7 +355,7 @@ describe("ChatGPT·Claude로 열기", () => {
 
 describe("다크모드", () => {
   it("토글은 테마를 바꾸고 이 브라우저에 기억한다 (AC 28)", () => {
-    render(<Home />);
+    render(<ThemeToggle />);
     const toggle = screen.getByRole("button", { name: "다크모드 전환" });
     fireEvent.click(toggle);
     expect(document.documentElement).toHaveClass("dark");
